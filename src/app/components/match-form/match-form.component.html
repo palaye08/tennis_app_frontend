@@ -1,0 +1,74 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Modifier le Match' : 'Nouveau Match' }}</h2>
+    <a routerLink="/matches" class="back-link">← Retour à la liste</a>
+  </div>
+
+  <div class="card">
+    <div *ngIf="isLoading && !isEditMode && matchForm.pristine" class="loading">Chargement...</div>
+
+    <div *ngIf="successMessage" class="alert alert-success">
+      {{ successMessage }}
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="matchForm" (ngSubmit)="onSubmit()" *ngIf="!(isLoading && !isEditMode && matchForm.pristine)">
+      
+      <div class="form-group">
+        <label for="num" class="form-label">Numéro du Match *</label>
+        <input 
+          type="text" 
+          id="num" 
+          formControlName="num" 
+          class="form-control" 
+          [ngClass]="{'is-invalid': matchForm.get('num')?.invalid && matchForm.get('num')?.touched}"
+          placeholder="Ex: Match A">
+        <div class="error-text" *ngIf="matchForm.get('num')?.invalid && matchForm.get('num')?.touched">
+          Le numéro du match est obligatoire.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="nombreDeSet" class="form-label">Nombre de Sets *</label>
+        <select 
+          id="nombreDeSet" 
+          formControlName="nombreDeSet" 
+          class="form-control"
+          [ngClass]="{'is-invalid': matchForm.get('nombreDeSet')?.invalid && matchForm.get('nombreDeSet')?.touched}">
+          <option [ngValue]="3">3 Sets</option>
+          <option [ngValue]="5">5 Sets</option>
+        </select>
+        <div class="error-text" *ngIf="matchForm.get('nombreDeSet')?.invalid && matchForm.get('nombreDeSet')?.touched">
+          Le nombre de sets est obligatoire.
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="statut" class="form-label">Statut *</label>
+        <select 
+          id="statut" 
+          formControlName="statut" 
+          class="form-control"
+          [ngClass]="{'is-invalid': matchForm.get('statut')?.invalid && matchForm.get('statut')?.touched}">
+          <option value="A_VENIR">À Venir</option>
+          <option value="EN_COURS">En Cours</option>
+          <option value="TERMINE">Terminé</option>
+        </select>
+        <div class="error-text" *ngIf="matchForm.get('statut')?.invalid && matchForm.get('statut')?.touched">
+          Le statut est obligatoire.
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" routerLink="/matches" class="btn btn-secondary">Annuler</button>
+        <button type="submit" class="btn btn-primary ml-2" [disabled]="isLoading || matchForm.invalid">
+          {{ isLoading ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+      </div>
+      
+    </form>
+  </div>
+</div>

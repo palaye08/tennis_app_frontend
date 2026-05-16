@@ -1,0 +1,11 @@
+services:
+  tennis-app-front:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    # Remplacez <votre_nom_utilisateur> par votre identifiant Docker Hub
+    image: ${DOCKER_USERNAME:-laye769}/tennis-app-front:latest
+    container_name: tennis_app_front_container
+    ports:
+      - "4200:80"
+    restart: always

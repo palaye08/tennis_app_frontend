@@ -1,0 +1,118 @@
+.list-container {
+  padding: 20px 0;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.list-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.table th {
+  font-weight: 600;
+  color: #555;
+  background-color: #fcfcfc;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.fw-500 {
+  font-weight: 500;
+}
+
+.actions-col {
+  width: 200px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mr-2 {
+  margin-right: 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.badge-warning {
+  background-color: var(--status-encours);
+}
+
+.badge-success {
+  background-color: var(--status-termine);
+}
+
+.badge-info {
+  background-color: var(--status-avenir);
+}
+
+.badge-secondary {
+  background-color: #95a5a6;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.page-info {
+  font-size: 14px;
+  color: #666;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.empty-state {
+  padding: 40px;
+  color: #888;
+  font-style: italic;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--primary-color);
+  font-weight: 500;
+}

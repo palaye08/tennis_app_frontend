@@ -1,0 +1,57 @@
+<div class="list-container">
+  <div class="list-header">
+    <h2>Liste des Matchs</h2>
+    <a routerLink="/matches/new" class="btn btn-primary">+ Nouveau Match</a>
+  </div>
+
+  <div class="card">
+    <div *ngIf="isLoading" class="loading">Chargement...</div>
+    
+    <div class="table-responsive" *ngIf="!isLoading">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Nombre de Sets</th>
+            <th>Statut</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let match of matches">
+            <td class="fw-500">{{ match.num }}</td>
+            <td>{{ match.nombreDeSet }} Sets</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(match.statut)">
+                {{ getStatusLabel(match.statut) }}
+              </span>
+            </td>
+            <td class="actions">
+              <a [routerLink]="['/matches', match.id]" class="btn btn-sm btn-secondary mr-2">Modifier</a>
+              <button (click)="deleteMatch(match.id)" class="btn btn-sm btn-danger">Supprimer</button>
+            </td>
+          </tr>
+          <tr *ngIf="matches?.length === 0">
+            <td colspan="4" class="text-center empty-state">Aucun match trouvé.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 0">
+      <button 
+        class="btn btn-secondary btn-sm" 
+        (click)="prevPage()" 
+        [disabled]="currentPage === 0">
+        Précédent
+      </button>
+      <span class="page-info">Page {{ currentPage + 1 }} sur {{ totalPages }}</span>
+      <button 
+        class="btn btn-secondary btn-sm" 
+        (click)="nextPage()" 
+        [disabled]="currentPage >= totalPages - 1">
+        Suivant
+      </button>
+    </div>
+  </div>
+</div>
